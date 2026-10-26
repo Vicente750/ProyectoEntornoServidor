@@ -9,3 +9,11 @@ def homepage(request):
     [Punto 1 y 5] Returns the home.html template.
     """
     return render(request, 'home.html')
+
+
+def contact(request):
+    """
+    Render the contact page containing a simple HTML form.
+    [Unit 3 - Task 1] Returns the contact.html template.
+    """
+    return render(request, 'contact.html')

@@ -22,6 +22,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # [Punto 2 y 5] Página principal (Homepage)
     path('', views.homepage, name='homepage'), #This is to point to the views file so that the page's index can be viewed.
+    # [Unit 3 - Task 1] Página de contacto con formulario
+    path('contact/', views.contact, name='contact'),
     # [Punto 14 - Etapa 2] Esta línea añade automáticamente todas las urls vinculadas en la app catalog
     path('catalog/', include('catalog.urls')),
 ]

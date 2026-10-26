@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% load static %}
+<!--
+    [Unit 3 - Task 1] Base template (plantilla.html)
+    Defines the skeleton of the site: CSS, JS, header, navigation, and footer.
+    Child pages inherit from this file and replace specific blocks.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/script.js' %}" defer></script>
+    <title>{% block title %}Django Platform{% endblock %}</title>
+</head>
+<body>
+    <!-- Common header with logo and navigation menu across all pages -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="{% static 'images/logo.svg' %}" alt="Project Logo">
+                <h2>Django Platform</h2>
+            </div>
+            <!-- Global navigation bar -->
+            <nav>
+                <a href="{% url 'homepage' %}">Home</a>
+                <a href="/catalog/">Catalog</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main dynamic content area replaced by child templates -->
+    <main>
+        {% block content %}
+            <!-- Default fallback content -->
+            <p>Default main content</p>
+        {% endblock %}
+    </main>
+
+    <!-- Common footer across all pages -->
+    <footer>
+        <p>&copy; 2026 - Desarrollo Web en Entorno Servidor | 2º DAW</p>
+    </footer>
+</body>
+</html>
