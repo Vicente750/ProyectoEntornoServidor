@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # [Punto 10] Nueva aplicación registrada en Django
     'catalog',
+    # [Unit 3 - Task 2] Calendario application for demonstrating parameterized URLs
+    'calendario',
 ]
 
 MIDDLEWARE = [

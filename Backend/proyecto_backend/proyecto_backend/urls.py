@@ -26,4 +26,6 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     # [Punto 14 - Etapa 2] Esta línea añade automáticamente todas las urls vinculadas en la app catalog
     path('catalog/', include('catalog.urls')),
+    # [Unit 3 - Task 2] Sub-rutas de la aplicación calendario con parámetro de fecha
+    path('calendario/', include('calendario.urls')),
 ]

@@ -1,0 +1,25 @@
+{% extends 'plantilla.html' %}
+{% load static %}
+<!--
+    [Unit 3 - Task 2] Error page displayed when an invalid date is passed
+-->
+
+{% block title %}Error de Fecha - Calendario{% endblock %}
+
+{% block content %}
+<div class="card" style="border-top: 4px solid #ef4444;">
+    <h1 style="color: #b91c1c;">Formato de Fecha Incorrecto</h1>
+    <p>La fecha introducida <code>"{{ fecha_erronea }}"</code> no cumple con los requisitos del sistema.</p>
+    
+    <div style="background: #fef2f2; color: #991b1b; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem;">
+        <strong>Error detectado:</strong> {{ mensaje_error }}
+    </div>
+
+    <p>Por favor, asegúrate de utilizar el formato <code>DD-MM-AAAA</code> con valores válidos (días entre 01-31 y meses entre 01-12).</p>
+
+    <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+        <a href="{% url 'calendario:calendario' fecha='26-10-2026' %}" class="btn">Probar con fecha correcta (26-10-2026)</a>
+        <a href="{% url 'homepage' %}" class="btn" style="background: #4b5563;">&larr; Volver al Inicio</a>
+    </div>
+</div>
+{% endblock %}

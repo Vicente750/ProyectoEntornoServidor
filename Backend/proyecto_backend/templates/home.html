@@ -12,6 +12,7 @@
     <h1>Welcome to Our Platform</h1>
     <p>This is the custom homepage now rendered through template inheritance from <code>plantilla.html</code>.</p>
     <p>By using template inheritance, our navigation bar, stylesheets, scripts, and footer remain completely consistent across all views.</p>
-    <a href="/catalog/" class="btn">Explore Product Catalog &rarr;</a>
+    <!-- [Unit 3 - Task 2] Normalized URL pointing to catalog:catalog_index -->
+    <a href="{% url 'catalog:catalog_index' %}" class="btn">Explore Product Catalog &rarr;</a>
 </div>
 {% endblock %}
