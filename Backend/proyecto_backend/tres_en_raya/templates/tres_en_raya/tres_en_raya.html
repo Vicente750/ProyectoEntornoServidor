@@ -1,0 +1,45 @@
+{% extends 'plantilla.html' %}
+{% load static %}
+<!--
+    [Unit 4 - Task 1] Tres en raya template inheriting from plantilla.html
+    Submits game board and current turn via POST with CSRF token.
+-->
+
+{% block title %}Tres en Raya - Django Platform{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center; max-width: 480px; margin: 0 auto;">
+    <h1>Tres en Raya</h1>
+    
+    <!-- Mensaje dinámico del estado del juego -->
+    <p style="font-size: 1.25rem; font-weight: bold; margin: 1rem 0; color: #1e40af;">
+        {{ mensaje }}
+    </p>
+
+    <!-- Formulario principal del juego -->
+    <form action="{% url 'tres_en_raya:tres_en_raya' %}" method="post">
+        {% csrf_token %}
+        <!-- Campos ocultos con el estado del juego -->
+        <input type="hidden" name="tablero" value="{{ tablero_str }}">
+        <input type="hidden" name="turno" value="{{ turno }}">
+
+        <!-- Cuadrícula 3x3 del tablero -->
+        <div class="tablero-grid">
+            {% for casilla in tablero %}
+                <button type="submit" 
+                        name="posicion" 
+                        value="{{ forloop.counter0 }}" 
+                        class="celda-btn"
+                        {% if casilla != '-' or terminado %}disabled{% endif %}>
+                    {% if casilla != '-' %}{{ casilla }}{% else %}&nbsp;{% endif %}
+                </button>
+            {% endfor %}
+        </div>
+    </form>
+
+    <!-- Enlace para reiniciar la partida -->
+    <div style="margin-top: 1.5rem;">
+        <a href="{% url 'tres_en_raya:tres_en_raya' %}" class="btn">Reiniciar Partida</a>
+    </div>
+</div>
+{% endblock %}

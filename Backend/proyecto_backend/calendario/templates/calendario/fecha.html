@@ -1,0 +1,33 @@
+{% extends 'plantilla.html' %}
+{% load static %}
+<!--
+    [Unit 3 - Task 2] Date display page inheriting from plantilla.html
+    Renders context variables passed by the view: {{ dia }}, {{ mes }}, {{ ano }}, {{ mensaje }}
+-->
+
+{% block title %}Calendario - {{ fecha_original }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Detalles del Calendario</h1>
+    <!-- Main required paragraph displaying dynamic context variables -->
+    <p style="font-size: 1.2rem; font-weight: 500; color: #1e40af; background: #eff6ff; padding: 1rem; border-radius: 6px; border-left: 4px solid #3b82f6;">
+        Hoy es {{ dia }} del {{ mes }} del año {{ ano }}. {{ mensaje }}.
+    </p>
+
+    <div style="margin-top: 1.5rem;">
+        <h3>Probar otra fecha:</h3>
+        <p>Escribe una fecha en el formato <code>DD-MM-AAAA</code> en la barra de direcciones o usa estos accesos rápidos:</p>
+        <div style="display: flex; gap: 0.8rem; margin-top: 0.5rem; flex-wrap: wrap;">
+            <a href="{% url 'calendario:calendario' fecha='01-01-2026' %}" class="btn" style="background: #4b5563;">01-01-2026</a>
+            <a href="{% url 'calendario:calendario' fecha='26-10-2026' %}" class="btn" style="background: #4b5563;">26-10-2026</a>
+            <a href="{% url 'calendario:calendario' fecha='31-12-2026' %}" class="btn" style="background: #4b5563;">31-12-2026</a>
+            <a href="{% url 'calendario:calendario' fecha='fecha-invalida' %}" class="btn" style="background: #dc2626;">Probar error</a>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'homepage' %}" class="btn">&larr; Volver a Inicio</a>
+    </div>
+</div>
+{% endblock %}

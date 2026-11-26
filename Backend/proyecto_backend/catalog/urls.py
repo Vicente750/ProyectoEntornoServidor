@@ -3,7 +3,10 @@
 from django.urls import path
 from . import views
 
-# [Punto 14 - Etapa 1] Rutas internas de la aplicación catalog
+# [Unit 3 - Task 2] Namespace definition for normalizing URLs in catalog app
+app_name = 'catalog'
+
 urlpatterns = [
+    # Named route accessible as 'catalog:catalog_index'
     path('', views.catalog_view, name='catalog_index'),
 ]

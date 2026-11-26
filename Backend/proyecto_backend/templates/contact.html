@@ -1,0 +1,41 @@
+{% extends 'plantilla.html' %}
+{% load static %}
+<!--
+    [Unit 3 - Task 1] Contact page with simple HTML form inheriting from plantilla.html
+-->
+
+{% block title %}Contact Us - Django Platform{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Contact Our Team</h1>
+    <p>Fill out the form below to get in touch with our team:</p>
+
+    <!-- Simple HTML contact form -->
+    <form action="#" method="get" style="display: flex; flex-direction: column; gap: 1rem; max-width: 500px;">
+        <div>
+            <label for="name" style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Full Name:</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required style="width: 100%; padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label for="email" style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Email Address:</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required style="width: 100%; padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label for="subject" style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Subject:</label>
+            <input type="text" id="subject" name="subject" placeholder="Reason for contacting" required style="width: 100%; padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 4px;">
+        </div>
+
+        <div>
+            <label for="message" style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Message:</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required style="width: 100%; padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 4px;"></textarea>
+        </div>
+
+        <div>
+            <button type="submit" class="btn" style="border: none; cursor: pointer;">Send Message</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
