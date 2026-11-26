@@ -99,3 +99,21 @@ footer {
     color: #6b7280;
     font-size: 0.9rem;
 }
+
+/*PAGINA TRES EN RAYA */
+.tablero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 90px);
+    grid-template-rows: repeat(3, 90px);
+    gap: 8px;
+    justify-content: center;
+    margin: 20px 0;
+}
+.celda-btn {
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+}

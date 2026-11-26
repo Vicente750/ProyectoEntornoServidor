@@ -26,7 +26,7 @@ def calendario(request, fecha):
         mi_ano = parsed_date.year
         mensaje = "Fecha procesada y validada correctamente"
 
-        # Context dictionary passed to the template
+        # Context dictionary passed to the template, s lo q le pasamos a la vista en el template de fecha.html
         context = {
             'dia': mi_dia,
             'mes': mi_mes,
