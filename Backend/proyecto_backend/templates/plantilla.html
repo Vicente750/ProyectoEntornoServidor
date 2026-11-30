@@ -43,6 +43,8 @@
     <!-- Common footer across all pages -->
     <footer>
         <p>&copy; 2026 - Desarrollo Web en Entorno Servidor | 2º DAW</p>
+        <!-- [UT 5 - Tarea 1] Contador de visitas en la sesión -->
+        <p>Has visitado {{ request.session.visitas|default:1 }} páginas en esta sesión</p>
     </footer>
 </body>
 </html>
