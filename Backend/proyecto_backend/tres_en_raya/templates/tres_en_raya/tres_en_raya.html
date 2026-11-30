@@ -1,8 +1,8 @@
 {% extends 'plantilla.html' %}
 {% load static %}
 <!--
-    [Unit 4 - Task 1] Tres en raya template inheriting from plantilla.html
-    Submits game board and current turn via POST with CSRF token.
+    [Unit 5 - Task 2] Tres en raya template using server-side session storage.
+    Hidden inputs (tablero and turno) have been removed for security.
 -->
 
 {% block title %}Tres en Raya - Django Platform{% endblock %}
@@ -16,12 +16,9 @@
         {{ mensaje }}
     </p>
 
-    <!-- Formulario principal del juego -->
+    <!-- Formulario principal del juego (sin campos ocultos de tablero ni turno) -->
     <form action="{% url 'tres_en_raya:tres_en_raya' %}" method="post">
         {% csrf_token %}
-        <!-- Campos ocultos con el estado del juego -->
-        <input type="hidden" name="tablero" value="{{ tablero_str }}">
-        <input type="hidden" name="turno" value="{{ turno }}">
 
         <!-- Cuadrícula 3x3 del tablero -->
         <div class="tablero-grid">
@@ -37,9 +34,9 @@
         </div>
     </form>
 
-    <!-- Enlace para reiniciar la partida -->
+    <!-- Enlace para reiniciar la partida limpiando la sesión -->
     <div style="margin-top: 1.5rem;">
-        <a href="{% url 'tres_en_raya:tres_en_raya' %}" class="btn">Reiniciar Partida</a>
+        <a href="{% url 'tres_en_raya:tres_en_raya' %}?reiniciar=1" class="btn">Reiniciar Partida</a>
     </div>
 </div>
 {% endblock %}
