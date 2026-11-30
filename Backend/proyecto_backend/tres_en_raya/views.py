@@ -8,6 +8,9 @@ def tres_en_raya(request):
     Game logic for Tic-Tac-Toe (Tres en Raya) processed entirely on the backend.
     Handles GET for a new game and POST for user moves.
     """
+    # [UT 5 - Tarea 1] Contador de páginas visitadas en la sesión
+    request.session['visitas'] = request.session.get('visitas', 0) + 1
+
     # -------------------------------------------------------------------------
     # 1. POST CASE: User clicked on a board cell
     # -------------------------------------------------------------------------

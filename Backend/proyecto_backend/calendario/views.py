@@ -11,6 +11,9 @@ def calendario(request, fecha):
     [Unit 3 - Task 2] Validates date, extracts day, month, and year,
     and returns either fecha.html with context dictionary or error.html if invalid.
     """
+    # [UT 5 - Tarea 1] Contador de páginas visitadas en la sesión
+    request.session['visitas'] = request.session.get('visitas', 0) + 1
+
     month_names = {
         1: 'Enero', 2: 'Febrero', 3: 'Marzo', 4: 'Abril',
         5: 'Mayo', 6: 'Junio', 7: 'Julio', 8: 'Agosto',
@@ -26,7 +29,7 @@ def calendario(request, fecha):
         mi_ano = parsed_date.year
         mensaje = "Fecha procesada y validada correctamente"
 
-        # Context dictionary passed to the template, s lo q le pasamos a la vista en el template de fecha.html
+        # Context dictionary passed to the template
         context = {
             'dia': mi_dia,
             'mes': mi_mes,
